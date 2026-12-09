@@ -1,0 +1,16 @@
+{
+  "name": "Cardputer NFC Tool (Unit NFC)",
+  "version": "v1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "nfc-tool-unit-nfc-v1.0.0-merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
