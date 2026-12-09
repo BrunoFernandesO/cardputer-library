@@ -1,0 +1,16 @@
+{
+  "name": "Resta 1",
+  "version": "v1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "resta1-v1.0.0-merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

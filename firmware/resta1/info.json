@@ -1,0 +1,32 @@
+{
+  "id": "resta1",
+  "name": "Resta 1",
+  "tagline": "Peg solitaire for one player",
+  "description": "Peg solitaire on the classic cross-shaped board: jump a peg over a neighbour into an empty hole, and the jumped peg is removed. Finish with a single peg, ideally in the centre. The on-screen text is in Portuguese.",
+  "features": [
+    "Undo for every move, back to the start of the game",
+    "Hint: shows a peg that can still move",
+    "Watch the built-in 31-move perfect solution play itself",
+    "Best result (fewest pegs left) saved on the device"
+  ],
+  "controls": [
+    [
+      "Move the cursor",
+      "`;` `,` `.` `/` (up, left, down, right) or `W` `A` `S` `D`"
+    ],
+    [
+      "Jump",
+      "`Enter` picks up a peg · then an arrow jumps in that direction · `Enter` again drops it"
+    ],
+    [
+      "During a game",
+      "`Del` undo · `H` hint · `R` new game · `V` watch the solution"
+    ]
+  ],
+  "version": "v1.0.0",
+  "date": "2026-12-09T23:23:13Z",
+  "app_bin": "resta1-v1.0.0-app.bin",
+  "merged_bin": "resta1-v1.0.0-merged.bin",
+  "app_size": 534800,
+  "merged_size": 600336
+}
