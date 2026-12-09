@@ -138,9 +138,6 @@ kbd {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top center;
   background: var(--bg-top);
   border-bottom: 1px solid var(--border);
 }
