@@ -1,0 +1,49 @@
+{
+  "id": "cardputer-arcade",
+  "name": "Cardputer Arcade",
+  "tagline": "Snake and Hangman behind one menu",
+  "description": "Two small games behind a sliding card menu: Snake and Hangman. A settings screen changes the speaker volume and the screen brightness. Best scores and settings are saved on the device.",
+  "features": [
+    "Snake: easy mode (the walls wrap around, slower start) and hard mode (the walls kill), each with its own best score",
+    "Hangman: 40 words in 6 categories, 6 lives, best streak saved",
+    "Settings: 5 volume levels (including mute) and 5 brightness levels, saved and applied at every power-on",
+    "Sliding card menu; number keys `1`–`9` jump straight into a game"
+  ],
+  "controls": [
+    [
+      "Menu",
+      "arrows slide through the games · `Enter` or `Space` play · `1`–`9` jump straight into a game · `O` settings"
+    ],
+    [
+      "Snake, READY screen",
+      "`E` easy · `H` hard · any arrow starts the game"
+    ],
+    [
+      "Snake, playing",
+      "arrows steer · `P` or `Enter` pause · `` ` `` back to menu"
+    ],
+    [
+      "Snake, game over",
+      "`Enter` or `Space` play again · `` ` `` back to menu"
+    ],
+    [
+      "Hangman",
+      "type letters · `Enter` or `Space` next word · `` ` `` back to menu"
+    ],
+    [
+      "Settings",
+      "up / down pick a row · left / right change the level · `` ` `` save and go back"
+    ],
+    [
+      "Arrow keys",
+      "`;` `,` `.` `/` are up, left, down, right (no Fn needed) · `W` `A` `S` `D` work too"
+    ]
+  ],
+  "screenshot": "docs/preview.png",
+  "version": "v1.0.0",
+  "date": "2026-12-09T22:04:05Z",
+  "app_bin": "cardputer-arcade-v1.0.0-app.bin",
+  "merged_bin": "cardputer-arcade-v1.0.0-merged.bin",
+  "app_size": 556704,
+  "merged_size": 622240
+}
