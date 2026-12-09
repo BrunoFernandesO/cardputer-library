@@ -77,6 +77,18 @@ done
 
 for tool in "${TOOLS[@]}"; do run_tool "$tool"; done
 
+# A second variant of the same project: its own metadata file, its own entry.
+sed 's/"test-project"/"test-project-b"/' "$TMP/project/library.json" > "$TMP/project/variant-b.json"
+printf 'app-b' > "$TMP/out/test-project-b-v1.0.0-app.bin"
+printf 'merged-b' > "$TMP/out/test-project-b-v1.0.0-merged.bin"
+for tool in "${TOOLS[@]}"; do
+  PUBLISH_JSON_TOOL=$tool LIBRARY_DIR="$TMP/lib-$tool" LIBRARY_JSON=variant-b.json PUBLISH_DATE=2026-01-02T03:04:05Z     bash "$SCRIPT_DIR/publish.sh" "$TMP/project" "$TMP/out" v1.0.0
+  [ -f "$TMP/lib-$tool/firmware/test-project-b/info.json" ] || fail "$tool: variant entry missing"
+  [ -f "$TMP/lib-$tool/firmware/test-project/info.json" ] || fail "$tool: variant removed the first entry"
+  [ "$(grep -c 'test-project' "$TMP/lib-$tool/projects.json")" = 2 ] || fail "$tool: projects.json should list both ids"
+  echo "ok: $tool, second variant"
+done
+
 if [ ${#TOOLS[@]} -eq 2 ]; then
   diff -r "$TMP/lib-jq" "$TMP/lib-python" || fail "jq and Python wrote different files"
   echo "ok: jq and Python write identical files"

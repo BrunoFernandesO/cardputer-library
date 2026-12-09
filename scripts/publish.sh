@@ -3,7 +3,8 @@
 #
 #   scripts/publish.sh <project-checkout-dir> <out-dir> <version>
 #
-#   <project-checkout-dir>  the project repo; must hold library.json
+#   <project-checkout-dir>  the project repo; must hold library.json (or the file
+#                           named by LIBRARY_JSON)
 #   <out-dir>               holds <id>-<version>-app.bin and <id>-<version>-merged.bin
 #   <version>               the release tag, e.g. v1.0.0
 #
@@ -15,6 +16,8 @@
 # Python 3 (a Windows PC with Git Bash). Both write the same bytes.
 #
 # Environment (all optional):
+#   LIBRARY_JSON       metadata file, relative to the project dir. Default: library.json.
+#                      A project with several firmware variants has one file per variant.
 #   PUBLISH_DATE       release date to record (UTC, ISO 8601). Default: now, or the
 #                      date already recorded when the same version is published again.
 #   PUBLISH_JSON_TOOL  "jq" or "python", to force one of them.
@@ -30,8 +33,8 @@ OUT_DIR=$2
 VERSION=$3
 
 LIB_DIR=${LIBRARY_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
-META="$PROJECT_DIR/library.json"
-[ -f "$META" ] || die "no library.json in $PROJECT_DIR"
+META="$PROJECT_DIR/${LIBRARY_JSON:-library.json}"
+[ -f "$META" ] || die "no ${LIBRARY_JSON:-library.json} in $PROJECT_DIR"
 
 # ---- JSON helpers: jq or Python ------------------------------------------------
 

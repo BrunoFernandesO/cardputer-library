@@ -17,6 +17,10 @@ on:
         description: Flash size written into the merged image header
         type: string
         default: 8MB
+      library_json:
+        description: Metadata file for this build. A project with several variants calls this workflow once per variant, each with its own file.
+        type: string
+        default: library.json
     secrets:
       LIBRARY_TOKEN:
         description: Token with Contents read/write on the library repo. Without it the publish step is skipped.
@@ -31,6 +35,10 @@ jobs:
       TAG: ${{ github.ref_name }}
       PIO_ENV: ${{ inputs.pio_env }}
       FLASH_SIZE: ${{ inputs.flash_size }}
+      LIBRARY_JSON: ${{ inputs.library_json }}
+      # Always build into .pio/build, even if platformio.ini sets another build_dir
+      # (an environment variable wins over the file).
+      PLATFORMIO_BUILD_DIR: ${{ github.workspace }}/.pio/build
     steps:
       - name: Require a tag
         if: github.ref_type != 'tag'
@@ -63,12 +71,16 @@ jobs:
       - name: Package the two images
         id: package
         run: |
-          ID=$(jq -er '.id' library.json)
+          ID=$(jq -er '.id' "$LIBRARY_JSON")
           if ! [[ $ID =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
-            echo "::error::library.json: \"id\" must be lower-case letters, digits and dashes (got '$ID')."
+            echo "::error::$LIBRARY_JSON: \"id\" must be lower-case letters, digits and dashes (got '$ID')."
             exit 1
           fi
           BUILD=".pio/build/$PIO_ENV"
+          if [ ! -f "$BUILD/firmware.bin" ]; then
+            echo "::error::$BUILD/firmware.bin not found after the build."
+            exit 1
+          fi
           mkdir -p out
 
           # App image: installed from the SD card by M5Launcher.
@@ -91,11 +103,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          # A re-run finds the release already there: replace its files instead.
+          # A re-run, or another variant of the same project, finds the release
+          # already there: add or replace its files instead.
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" out/*.bin --clobber
-          else
-            gh release create "$TAG" out/*.bin --generate-notes --verify-tag
+          elif ! gh release create "$TAG" out/*.bin --generate-notes --verify-tag; then
+            echo "Creating the release failed; it may have just been created by another job. Uploading instead."
+            gh release upload "$TAG" out/*.bin --clobber
           fi
 
       - name: Skip publishing (no LIBRARY_TOKEN)

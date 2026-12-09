@@ -69,6 +69,36 @@ In the project's repository (a PlatformIO project for the Cardputer):
 
 Nothing in this repository needs editing by hand: the workflow adds the project to `projects.json` and writes its folder. The page shows it about a minute after the run finishes.
 
+## A project with several firmware variants
+
+When one project builds different firmwares (for example one per add-on unit), each variant gets its own card:
+
+1. Write one metadata file per variant, each with its own `id` and `name`, for example `library-unit-a.json` and `library-unit-b.json`.
+2. In `release.yml`, call the workflow once per variant, passing `pio_env` and `library_json`. Chain the jobs with `needs:` so they run one after the other:
+
+   ```yaml
+   jobs:
+     unit-a:
+       uses: BrunoFernandesO/cardputer-library/.github/workflows/build-and-publish.yml@main
+       with:
+         pio_env: unit-a
+         library_json: library-unit-a.json
+       secrets:
+         LIBRARY_TOKEN: ${{ secrets.LIBRARY_TOKEN }}
+     unit-b:
+       needs: unit-a
+       uses: BrunoFernandesO/cardputer-library/.github/workflows/build-and-publish.yml@main
+       with:
+         pio_env: unit-b
+         library_json: library-unit-b.json
+       secrets:
+         LIBRARY_TOKEN: ${{ secrets.LIBRARY_TOKEN }}
+   ```
+
+All variants land in the same GitHub Release of the project. To publish a variant by hand, set `LIBRARY_JSON=library-unit-a.json` when running `scripts/publish.sh`.
+
+The workflow always builds into `.pio/build`, even when the project's `platformio.ini` sets another `build_dir`.
+
 ## Releasing a new version
 
 Push a new tag (`v1.1.0`, ...) in the project. The workflow replaces the project's `.bin` files here with the new ones.
