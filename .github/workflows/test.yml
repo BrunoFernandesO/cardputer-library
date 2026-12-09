@@ -1,0 +1,23 @@
+# Runs the publish.sh self-test with both jq and Python (the runner has both),
+# so the two JSON paths stay byte-identical.
+
+name: Test publish.sh
+
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash scripts/test.sh

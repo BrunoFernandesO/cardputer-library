@@ -1,0 +1,21 @@
+# Copy to .github/workflows/release.yml in a project repo.
+# Pushing a tag like v1.2.0 builds the firmware, creates the GitHub Release
+# and publishes it to the Cardputer Library.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write   # lets the workflow create the Release in this repo
+
+jobs:
+  release:
+    uses: BrunoFernandesO/cardputer-library/.github/workflows/build-and-publish.yml@main
+    with:
+      pio_env: cardputer-adv   # the PlatformIO environment to build
+      flash_size: 8MB          # the board's flash size
+    secrets:
+      LIBRARY_TOKEN: ${{ secrets.LIBRARY_TOKEN }}

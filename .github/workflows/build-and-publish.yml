@@ -1,0 +1,136 @@
+# Reusable workflow: build a PlatformIO project, create the GitHub Release in the
+# calling repo, then publish the binaries and metadata to the Cardputer Library.
+#
+# Called from a project's .github/workflows/release.yml on a v* tag push
+# (see templates/release.yml). The caller must grant `contents: write`.
+
+name: Build and publish firmware
+
+on:
+  workflow_call:
+    inputs:
+      pio_env:
+        description: PlatformIO environment to build
+        type: string
+        default: cardputer-adv
+      flash_size:
+        description: Flash size written into the merged image header
+        type: string
+        default: 8MB
+    secrets:
+      LIBRARY_TOKEN:
+        description: Token with Contents read/write on the library repo. Without it the publish step is skipped.
+        required: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Secrets cannot be read in a step's `if:`, so turn "is it set?" into a flag.
+      HAS_LIBRARY_TOKEN: ${{ secrets.LIBRARY_TOKEN != '' }}
+      TAG: ${{ github.ref_name }}
+      PIO_ENV: ${{ inputs.pio_env }}
+      FLASH_SIZE: ${{ inputs.flash_size }}
+    steps:
+      - name: Require a tag
+        if: github.ref_type != 'tag'
+        run: |
+          echo "::error::This workflow releases a tag; it was started from '${{ github.ref }}'."
+          exit 1
+
+      - name: Check out the project
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v6
+        with:
+          path: ~/.platformio
+          key: platformio-${{ runner.os }}-${{ inputs.pio_env }}-${{ hashFiles('platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build
+        run: pio run -e "$PIO_ENV"
+
+      - name: Package the two images
+        id: package
+        run: |
+          ID=$(jq -er '.id' library.json)
+          if ! [[ $ID =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+            echo "::error::library.json: \"id\" must be lower-case letters, digits and dashes (got '$ID')."
+            exit 1
+          fi
+          BUILD=".pio/build/$PIO_ENV"
+          mkdir -p out
+
+          # App image: installed from the SD card by M5Launcher.
+          cp "$BUILD/firmware.bin" "out/$ID-$TAG-app.bin"
+
+          # Merged image for offset 0x0: bootloader, partition table, OTA selector, app.
+          # PlatformIO's bundled esptool, so its version matches the toolchain.
+          pio pkg exec -p tool-esptoolpy -- esptool.py --chip esp32s3 merge_bin \
+            -o "out/$ID-$TAG-merged.bin" --flash_mode dio --flash_size "$FLASH_SIZE" \
+            0x0 "$BUILD/bootloader.bin" \
+            0x8000 "$BUILD/partitions.bin" \
+            0xe000 "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" \
+            0x10000 "$BUILD/firmware.bin"
+
+          ls -l out
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+
+      - name: Create the release in the project repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # A re-run finds the release already there: replace its files instead.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/*.bin --clobber
+          else
+            gh release create "$TAG" out/*.bin --generate-notes --verify-tag
+          fi
+
+      - name: Skip publishing (no LIBRARY_TOKEN)
+        if: env.HAS_LIBRARY_TOKEN != 'true'
+        run: echo "::notice::The LIBRARY_TOKEN secret is not set in ${{ github.repository }}, so the library page was not updated. The release itself is complete."
+
+      - name: Check out the library
+        if: env.HAS_LIBRARY_TOKEN == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: BrunoFernandesO/cardputer-library
+          ref: main
+          token: ${{ secrets.LIBRARY_TOKEN }}
+          path: library
+          persist-credentials: true
+
+      - name: Publish to the library
+        if: env.HAS_LIBRARY_TOKEN == 'true'
+        working-directory: library
+        env:
+          ID: ${{ steps.package.outputs.id }}
+        run: |
+          bash scripts/publish.sh .. ../out "$TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The library already holds $ID $TAG: nothing to commit."
+            exit 0
+          fi
+          git commit -m "Publish $ID $TAG"
+          # Another project may publish at the same moment: rebase and retry.
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase
+          done
+          echo "::error::Could not push to the library after 3 attempts."
+          exit 1

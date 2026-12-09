@@ -1,0 +1,259 @@
+/* Cardputer Library. Palette taken from the arcade's own theme. */
+
+:root {
+  --bg-top: #0C0E1E;
+  --bg-bottom: #1E1634;
+  --panel: #1A1E36;
+  --border: #404874;
+  --text: #ECEEF6;
+  --muted: #8A92B2;
+  --dim: #464C6C;
+  --green: #5CE08C;
+  --amber: #FFBA4C;
+  --blue: #6EAAFF;
+  --red: #FF5C68;
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg-bottom);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0 16px;
+  background: linear-gradient(var(--bg-top), var(--bg-bottom)) fixed;
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+.site-header, main, .site-footer {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.site-header { padding: 40px 0 8px; }
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.subtitle { margin: 4px 0 0; color: var(--muted); }
+
+h2 {
+  margin: 32px 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h3 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.3; }
+
+a { color: var(--blue); }
+
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+code, kbd {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  font-size: 0.875em;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--bg-top);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.panel, .card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ---- How to install ---- */
+
+.howto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.howto .panel { padding: 16px 20px; }
+
+.howto ol { margin: 0; padding-left: 1.25em; }
+.howto li { margin: 4px 0; }
+.howto li::marker { color: var(--muted); }
+
+.note { margin: 12px 0 0; font-size: 0.875rem; color: var(--muted); }
+.note strong { color: var(--text); }
+.note.warn { color: var(--red); }
+
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+.tag-good { color: var(--green); border: 1px solid var(--green); }
+
+/* ---- Cards ---- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.status { margin: 0; color: var(--muted); }
+
+.card { overflow: hidden; }
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  background: var(--bg-top);
+  border-bottom: 1px solid var(--border);
+}
+
+.card-body { padding: 16px; }
+
+.card h3 { margin: 0; font-size: 1.2rem; }
+
+.tagline { margin: 2px 0 0; color: var(--muted); }
+
+.meta {
+  margin: 8px 0 16px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta .version { color: var(--amber); font-weight: 600; }
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn .size { font-weight: 400; font-size: 0.875rem; opacity: 0.75; }
+
+.btn-primary { background: var(--green); color: var(--bg-top); }
+.btn-primary:hover { filter: brightness(1.08); }
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover { border-color: var(--muted); }
+
+esp-web-install-button { display: block; margin-top: 10px; }
+
+.unsupported {
+  display: block;
+  padding: 10px 14px;
+  border: 1px dashed var(--dim);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.flash-warning { margin: 6px 0 0; font-size: 0.8rem; color: var(--red); }
+
+details { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
+
+summary { cursor: pointer; font-weight: 600; color: var(--blue); width: fit-content; }
+
+details h4 {
+  margin: 16px 0 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+details p { margin: 12px 0 0; }
+details ul { margin: 0; padding-left: 1.25em; }
+details li { margin: 4px 0; }
+
+.controls { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+.controls th, .controls td {
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.controls tr:first-child th, .controls tr:first-child td { border-top: 0; }
+.controls th { width: 34%; padding-right: 12px; font-weight: 600; }
+.controls td { color: var(--muted); }
+.controls kbd { color: var(--text); }
+
+.files { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.card-error { padding: 16px; border-color: var(--red); }
+.card-error h3 { font-size: 1rem; }
+.card-error p { margin: 4px 0 0; font-size: 0.875rem; color: var(--muted); }
+
+/* ---- Footer ---- */
+
+.site-footer {
+  margin-top: 48px;
+  padding: 16px 0 32px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.site-footer p { margin: 0; }
+
+@media (max-width: 640px) {
+  .site-header { padding-top: 24px; }
+  h1 { font-size: 1.6rem; }
+  .howto-grid { grid-template-columns: minmax(0, 1fr); }
+}

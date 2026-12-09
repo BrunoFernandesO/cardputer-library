@@ -1,0 +1,15 @@
+{
+  "id": "my-project",
+  "name": "My Project",
+  "tagline": "One line shown under the name",
+  "description": "Two or three sentences about what the firmware does.",
+  "features": [
+    "First feature",
+    "Second feature"
+  ],
+  "controls": [
+    ["Where", "`Key` what it does · `Other key` what it does"],
+    ["Everywhere", "`` ` `` back"]
+  ],
+  "screenshot": "docs/preview.png"
+}

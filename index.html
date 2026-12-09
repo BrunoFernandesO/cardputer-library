@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardputer Library</title>
+  <meta name="description" content="Firmware for the M5Stack Cardputer ADV: download it for M5Launcher or flash it from the browser.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231A1E36'/%3E%3Crect x='3' y='3' width='10' height='6' rx='1' fill='%235CE08C'/%3E%3Crect x='3' y='11' width='10' height='2' rx='1' fill='%23404874'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- ESP Web Tools, pinned: flashes the merged image over Web Serial. -->
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Cardputer Library</h1>
+    <p class="subtitle">Firmware for the M5Stack Cardputer ADV</p>
+  </header>
+
+  <main>
+    <section class="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">How to install</h2>
+      <div class="howto-grid">
+        <div class="panel">
+          <h3>With M5Launcher <span class="tag tag-good">recommended</span></h3>
+          <ol>
+            <li>Press <strong>Download for M5Launcher</strong> on a card below.</li>
+            <li>Copy the <code>.bin</code> file to the SD card.</li>
+            <li>On the Cardputer, in M5Launcher, open <strong>SD</strong>, pick the file and install it.</li>
+          </ol>
+          <p class="note">M5Launcher stays as the home screen, so every firmware you install stays on the device.</p>
+        </div>
+        <div class="panel">
+          <h3>Flash directly</h3>
+          <ol>
+            <li>Open this page in Chrome or Edge on a desktop computer.</li>
+            <li>Plug in the Cardputer with a USB-C <strong>data</strong> cable.</li>
+            <li>Press <strong>Flash full image</strong> and choose the port.</li>
+          </ol>
+          <p class="note">If it can't connect: power switch OFF, hold <strong>G0</strong>, plug in USB-C, release G0, then try again.</p>
+          <p class="note warn">This replaces everything on the device, including M5Launcher. To get it back, reinstall it from the <a href="https://github.com/bmorcelli/Launcher">M5Launcher project</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="firmware-title">
+      <h2 id="firmware-title">Firmware</h2>
+      <div id="projects" class="cards" aria-live="polite">
+        <p class="status">Loading…</p>
+      </div>
+      <noscript><p class="status">This page needs JavaScript to list the firmware.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Installs through <a href="https://github.com/bmorcelli/Launcher">M5Launcher</a>, an independent open-source project.</p>
+  </footer>
+</body>
+</html>
