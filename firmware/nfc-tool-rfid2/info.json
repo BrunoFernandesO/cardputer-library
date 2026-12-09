@@ -1,0 +1,37 @@
+{
+  "id": "nfc-tool-rfid2",
+  "name": "Cardputer NFC Tool (Unit RFID2)",
+  "tagline": "NFC tag reader and writer, for the Unit RFID2 (U031-B)",
+  "description": "Read NFC tags, save what you read to the SD card, write your own text or URLs, and write saved dumps back onto your own tags. Works with NTAG213/215/216 and MIFARE Ultralight; other cards show type and UID only. Use it on tags you own.",
+  "features": [
+    "Read tag: info (type, UID, ATQA/SAK, space used), decoded NDEF records, and a colour-coded hex view of every page",
+    "Saved dumps: plain-text files in /nfc on the SD card, to view or write to a tag",
+    "Write text or a URL to as many tags as you like; phones read them natively",
+    "Clear tag: erases the user area and leaves an empty NDEF message",
+    "Writing a dump touches the user pages only and verifies by reading back; UID, lock and config pages are never written"
+  ],
+  "controls": [
+    [
+      "Lists and tabs",
+      "`;` `.` up / down · `,` `/` previous / next tab"
+    ],
+    [
+      "Everywhere",
+      "`Enter` (or G0) select / confirm · `` ` `` back"
+    ],
+    [
+      "After reading a tag",
+      "`S` save the dump · `W` write the dump onto another tag"
+    ],
+    [
+      "Saved dumps",
+      "`D` delete a saved dump"
+    ]
+  ],
+  "version": "v1.0.0",
+  "date": "2026-12-09T23:27:43Z",
+  "app_bin": "nfc-tool-rfid2-v1.0.0-app.bin",
+  "merged_bin": "nfc-tool-rfid2-v1.0.0-merged.bin",
+  "app_size": 738272,
+  "merged_size": 803808
+}
