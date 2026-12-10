@@ -1,12 +1,17 @@
 {
   "id": "cardputer-arcade",
   "name": "Cardputer Arcade",
-  "tagline": "Snake, Hangman and Firefly behind one menu",
-  "description": "Three small games behind a sliding card menu: Snake, Hangman and Firefly. A settings screen changes the speaker volume and the screen brightness. Best scores and settings are saved on the device.",
+  "tagline": "Arcade games and thinking puzzles behind one menu",
+  "description": "Small games behind a sliding card menu: Snake, Hangman and Firefly, plus thinking puzzles: Prism (lasers and mirrors), Echo (cooperate with your own past) Botcode (program a robot with loops) Pipeline (rotate pipes until the water flows) and Picto (picture logic). A settings screen changes the speaker volume and the screen brightness. Best scores and settings are saved on the device.",
   "features": [
     "Snake: easy mode (the walls wrap around, slower start) and hard mode (the walls kill), each with its own best score",
     "Hangman: 40 words in 6 categories, 6 lives, best streak saved",
     "Firefly: a one-button flyer over a night pond; the plants come faster and the gaps narrow as the score rises",
+    "Prism: turn mirrors and splitters so the laser lights every target; 8 levels, each proven to have exactly one solution",
+    "Echo: rewind time and cooperate with ghosts of your past moves to hold doors open; 8 levels",
+    "Botcode: type a tiny program with repeats so a robot collects every gem within a character limit; 8 levels",
+    "Pipeline: rotate pipe tiles until water reaches every tile with no open ends; 8 generated levels",
+    "Picto: picture logic with 8 original pictures, each solvable without guessing",
     "Settings: 5 volume levels (including mute) and 5 brightness levels, saved and applied at every power-on",
     "Sliding card menu; number keys `1`–`9` jump straight into a game"
   ],
@@ -36,6 +41,26 @@
       "`Space`, `Enter` or up flap (the first flap starts the round) · `P` pause · after a crash, flap to play again · `` ` `` back to menu"
     ],
     [
+      "Prism",
+      "arrows jump between turnable pieces · `Space` turn · `Del` undo · `R` restart · `` ` `` level list"
+    ],
+    [
+      "Echo",
+      "arrows move · `Space` wait · `Enter` echo (rewind) · `Del` undo · `R` restart · `` ` `` level list"
+    ],
+    [
+      "Botcode",
+      "`F` `L` `R`, `2`–`9`, `[` `]` type · `Del` erase · `Enter` run or stop · hold `Space` fast · `` ` `` level list"
+    ],
+    [
+      "Pipeline",
+      "arrows move · `Space` turn · `Del` undo · `R` restart · `` ` `` level list"
+    ],
+    [
+      "Picto",
+      "arrows move · `Space` fill · `X` cross · hold to paint · `Del` undo · `R` restart · `` ` `` level list"
+    ],
+    [
       "Settings",
       "up / down pick a row · left / right change the level · `` ` `` save and go back"
     ],
@@ -45,10 +70,10 @@
     ]
   ],
   "screenshot": "docs/preview.png",
-  "version": "v1.1.0",
-  "date": "2026-12-10T00:24:53Z",
-  "app_bin": "cardputer-arcade-v1.1.0-app.bin",
-  "merged_bin": "cardputer-arcade-v1.1.0-merged.bin",
-  "app_size": 561808,
-  "merged_size": 627344
+  "version": "v1.2.0",
+  "date": "2026-12-10T02:09:45Z",
+  "app_bin": "cardputer-arcade-v1.2.0-app.bin",
+  "merged_bin": "cardputer-arcade-v1.2.0-merged.bin",
+  "app_size": 582112,
+  "merged_size": 647648
 }

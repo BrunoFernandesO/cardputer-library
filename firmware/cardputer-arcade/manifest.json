@@ -1,13 +1,13 @@
 {
   "name": "Cardputer Arcade",
-  "version": "v1.1.0",
+  "version": "v1.2.0",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "cardputer-arcade-v1.1.0-merged.bin",
+          "path": "cardputer-arcade-v1.2.0-merged.bin",
           "offset": 0
         }
       ]
