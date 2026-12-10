@@ -1,11 +1,12 @@
 {
   "id": "cardputer-arcade",
   "name": "Cardputer Arcade",
-  "tagline": "Snake and Hangman behind one menu",
-  "description": "Two small games behind a sliding card menu: Snake and Hangman. A settings screen changes the speaker volume and the screen brightness. Best scores and settings are saved on the device.",
+  "tagline": "Snake, Hangman and Firefly behind one menu",
+  "description": "Three small games behind a sliding card menu: Snake, Hangman and Firefly. A settings screen changes the speaker volume and the screen brightness. Best scores and settings are saved on the device.",
   "features": [
     "Snake: easy mode (the walls wrap around, slower start) and hard mode (the walls kill), each with its own best score",
     "Hangman: 40 words in 6 categories, 6 lives, best streak saved",
+    "Firefly: a one-button flyer over a night pond; the plants come faster and the gaps narrow as the score rises",
     "Settings: 5 volume levels (including mute) and 5 brightness levels, saved and applied at every power-on",
     "Sliding card menu; number keys `1`–`9` jump straight into a game"
   ],
@@ -31,6 +32,10 @@
       "type letters · `Enter` or `Space` next word · `` ` `` back to menu"
     ],
     [
+      "Firefly",
+      "`Space`, `Enter` or up flap (the first flap starts the round) · `P` pause · after a crash, flap to play again · `` ` `` back to menu"
+    ],
+    [
       "Settings",
       "up / down pick a row · left / right change the level · `` ` `` save and go back"
     ],
@@ -40,10 +45,10 @@
     ]
   ],
   "screenshot": "docs/preview.png",
-  "version": "v1.0.0",
-  "date": "2026-12-09T22:04:05Z",
-  "app_bin": "cardputer-arcade-v1.0.0-app.bin",
-  "merged_bin": "cardputer-arcade-v1.0.0-merged.bin",
-  "app_size": 556704,
-  "merged_size": 622240
+  "version": "v1.1.0",
+  "date": "2026-12-10T00:24:53Z",
+  "app_bin": "cardputer-arcade-v1.1.0-app.bin",
+  "merged_bin": "cardputer-arcade-v1.1.0-merged.bin",
+  "app_size": 561808,
+  "merged_size": 627344
 }
